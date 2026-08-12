@@ -1,0 +1,22 @@
+{
+  "summaryRecipients": ["REPLACE_WITH_DISCORD_USER_ID_1", "REPLACE_WITH_DISCORD_USER_ID_2"],
+  "chatUsers": ["REPLACE_WITH_DISCORD_USER_ID_1"],
+  "announcementChannels": {
+    "REPLACE_CHANNEL_ID_GAME_1": "Game A",
+    "REPLACE_CHANNEL_ID_GAME_2": "Game B",
+    "REPLACE_CHANNEL_ID_GAME_3": "Game C",
+    "REPLACE_CHANNEL_ID_GAME_4": "Game D",
+    "REPLACE_CHANNEL_ID_GAME_5": "Game E"
+  },
+  "serverChat": {
+    "createChannelId": "",
+    "categoryName": "Bot Chats"
+  },
+  "llm": {
+    "model": "",
+    "temperature": 0.2,
+    "maxTokens": 1024,
+    "timeoutSeconds": 300
+  },
+  "timezone": "Europe/Paris"
+}
