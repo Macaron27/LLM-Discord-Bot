@@ -1,0 +1,11 @@
+services:
+  bot:
+    image: ghcr.io/macaron27/llm-discord-bot:latest
+    build: .
+    restart: unless-stopped
+    init: true # PID 1 that forwards SIGTERM, so `docker compose stop` is instant
+    env_file: .env
+    volumes:
+      - ./config.json:/app/config.json:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # reach an LLM server on the host (Linux too)
