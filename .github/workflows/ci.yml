@@ -75,8 +75,12 @@ jobs:
 
       - name: Smoke test each architecture
         if: env.PUSH == 'true'
+        env:
+          REF: ghcr.io/macaron27/llm-discord-bot@${{ steps.build.outputs.digest }}
+        # The classic image store holds one platform per reference, so drop each pull before the next.
         run: |
           for arch in amd64 arm64; do
-            docker run --rm --platform "linux/$arch" "ghcr.io/macaron27/llm-discord-bot@${{ steps.build.outputs.digest }}" \
+            docker run --rm --platform "linux/$arch" "$REF" \
               node --input-type=module -e "await import('discord.js'); await import('unpdf'); console.log('ok', process.arch)"
+            docker image rm "$REF"
           done
